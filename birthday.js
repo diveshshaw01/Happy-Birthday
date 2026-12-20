@@ -886,6 +886,7 @@ function resize() {
 }
 let resizeRAF = 0;
 window.addEventListener('resize', () => { if (resizeRAF) return; resizeRAF = requestAnimationFrame(() => { resizeRAF = 0; resize(); }); });
+window.addEventListener('load', () => { refreshRig(); setDraw(0); });
 
 resize();
 

@@ -129,7 +129,10 @@ body{
    on a DIAGONAL. The whole rig (left/top + rotation around the grip) is set in
    JS from measured geometry; everything below is in the rig's own space. */
 .archery{
-  position:absolute; top:0; left:0;    /* JS sets left/top so the grip anchors */
+  position:absolute;
+  /* Keep the bow near its intended lower-left anchor before JS measures it. */
+  top:calc(76% - clamp(52px, 9.4vw, 87px));
+  left:calc(24% - clamp(50px, 9vw, 84px));
   width:clamp(100px, 18vw, 168px);     /* smaller, daintier bow — delicate against the heart */
   cursor:grab;
   -webkit-tap-highlight-color:transparent;
